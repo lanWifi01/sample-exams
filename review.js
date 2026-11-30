@@ -6,12 +6,22 @@
   const counters = [...dialog.querySelectorAll("[data-total]")];
   const list = dialog.querySelector("ul");
   const empty = dialog.querySelector(".summary-empty");
+  const checkAllButton = document.getElementById("check-all-answers");
+  const grade = document.createElement("p");
+  grade.className = "status";
+  dialog.querySelector("header").after(grade);
 
   function renderSummary() {
     const counts = Object.fromEntries(counters.map(counter => [counter.dataset.total, 0]));
     const missed = document.createDocumentFragment();
+    let earnedPoints = 0;
+    let possiblePoints = 0;
     for (const card of document.querySelectorAll("[data-review-item]")) {
       const state = card.dataset.reviewState || "unchecked";
+      const possible = Number(card.dataset.reviewPossible ?? 1);
+      const earned = Number(card.dataset.reviewEarned ?? (state === "correct" ? possible : 0));
+      earnedPoints += earned;
+      possiblePoints += possible;
       counts[state]++;
       if (state !== "wrong") continue;
 
@@ -30,14 +40,29 @@
     for (const counter of counters) {
       counter.textContent = counts[counter.dataset.total];
     }
+    const percent = possiblePoints ? (earnedPoints / possiblePoints).toLocaleString(undefined, {
+      style: "percent",
+      maximumFractionDigits: 1
+    }) : "";
+    const pending = counts.unchecked || counts["self-check"];
+    grade.textContent = (pending ? "Current score " : "Score ") + earnedPoints + " / " + possiblePoints +
+      (percent ? " (" + percent + ")" : "");
     list.replaceChildren(missed);
     list.hidden = counts.wrong === 0;
     empty.hidden = counts.wrong !== 0;
   }
 
-  summaryButton.addEventListener("click", () => {
+  function showSummary() {
     renderSummary();
     dialog.showModal();
+  }
+
+  summaryButton.addEventListener("click", showSummary);
+  checkAllButton?.addEventListener("click", () => {
+    for (const card of document.querySelectorAll("[data-review-item]:not([data-review-state])")) {
+      card.dispatchEvent(new Event("review:check-answer", { bubbles: true }));
+    }
+    showSummary();
   });
 
   list.addEventListener("click", event => {

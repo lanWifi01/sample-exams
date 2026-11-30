@@ -1097,6 +1097,7 @@
     </ul>
   </section>
   <footer class="review-footer">
+    <button id="check-all-answers" class="primary" type="button" aria-haspopup="dialog" aria-controls="answer-summary">Check all answers</button>
     <a href="#top">Back to top</a>
     <button id="retry" type="button">Reset answers</button>
   </footer>
@@ -1109,7 +1110,8 @@
   <dl class="summary-totals">
     <div><dt>Correct</dt><dd data-total="correct">0</dd></div>
     <div><dt>Wrong</dt><dd data-total="wrong">0</dd></div>
-    <div><dt>Unscored</dt><dd data-total="unchecked">80</dd></div>
+    <div><dt>Revealed</dt><dd data-total="revealed">0</dd></div>
+    <div><dt>Unchecked</dt><dd data-total="unchecked">80</dd></div>
   </dl>
   <h3>Wrong answers to revisit</h3>
   <p class="summary-empty">No wrong answers to revisit.</p>
@@ -1158,7 +1160,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateScore() {
     const correct = cards.filter(card => card.dataset.reviewState === "correct").length;
     const wrong = cards.filter(card => card.dataset.reviewState === "wrong").length;
-    const checked = correct + wrong;
+    const checked = cards.filter(card => card.dataset.reviewState).length;
     progress.value = checked;
     progressLabel.textContent = "Checked " + checked + " / " + cards.length;
     score.textContent = correct + " correct · " + wrong + " wrong";
@@ -1174,11 +1176,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const getSignature = answer => globalThis.appDevAnswerSignature(answer, syntax, card.id);
     const accepted = new Set([model, ...(alternatives[card.id] || [])].map(getSignature).filter(Boolean));
 
-    form.addEventListener("submit", event => {
-      event.preventDefault();
+    function checkAnswer() {
       const answer = input.value.trim();
       if (!answer) {
-        card.dataset.reviewState = "unchecked";
+        card.dataset.reviewState = "revealed";
         status.textContent = "Model answer · blank response is unscored";
       } else {
         const correct = accepted.has(getSignature(answer));
@@ -1187,6 +1188,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       result.hidden = false;
       updateScore();
+    }
+
+    card.addEventListener("review:check-answer", checkAnswer);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      checkAnswer();
     });
 
     input.addEventListener("input", () => {

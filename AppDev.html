@@ -2393,7 +2393,9 @@ data = json.loads(response.output_text)
 </article>
 </div>
 </section>
-<footer class="review-footer"><small>Source · APPDEV-REV-FIN</small><a href="#top">Back to top ↑</a></footer>
+<footer class="review-footer">
+    <button id="check-all-answers" class="primary" type="button" aria-haspopup="dialog" aria-controls="answer-summary">Check all answers</button>
+    <small>Source · APPDEV-REV-FIN</small><a href="#top">Back to top ↑</a></footer>
 </main>
 <dialog id="answer-summary" class="summary-dialog" aria-labelledby="answer-summary-title">
   <header>
@@ -2455,6 +2457,9 @@ function checkAnswer(card) {
   result.hidden = false;
   button.setAttribute("aria-expanded", "true");
 }
+document.querySelector("main").addEventListener("review:check-answer", event => {
+  checkAnswer(event.target);
+});
 document.querySelector("main").addEventListener("click", event => {
   const button = event.target.closest("button");
   const card = button?.closest(".question");

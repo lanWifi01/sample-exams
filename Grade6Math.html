@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade 6 Math Term 2 | Exams</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="site-header">
+  <a class="skip-link button" href="#main-content">Skip to content</a>
+  <div class="shell site-bar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">E</span> Exams</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="College.html">College</a>
+      <a href="Grade6.html">Grade 6</a>
+      <a href="Grade6Math.html" aria-current="page">Math</a>
+    </nav>
+    <button id="show-summary" type="button" aria-haspopup="dialog" aria-controls="answer-summary">Answer Summary</button>
+  </div>
+</header>
+<main class="shell" id="main-content" tabindex="-1">
+  <header class="page-intro">
+    <p class="eyebrow">Grade 6 · Term 2</p>
+    <h1>Math practice exam</h1>
+    <p>70 questions based on the topics in <a href="https://www.youtube.com/playlist?list=PLC_D88rsoJLY">Teacher Sel’s Math 6 Term 2 playlist</a>. Check an answer anytime to see the explanation.</p>
+    <nav class="section-nav" aria-label="Jump to exam section">
+      <a href="#multiple-choice">Multiple choice</a>
+      <a href="#solving">Solving</a>
+    </nav>
+  </header>
+
+  <section class="progress-panel" aria-label="Exam progress">
+    <div class="progress-row" role="status"><span id="progress-label">0 of 70 checked</span><span id="score">0 of 70 correct</span></div>
+    <progress id="progress" aria-label="Questions checked" value="0" max="70"></progress>
+  </section>
+  <section class="part" id="multiple-choice" aria-labelledby="multiple-choice-title">
+    <div class="section-header"><h2 id="multiple-choice-title">Part A · Multiple choice</h2><span class="count">40 items</span></div>
+    <p class="directions">Choose one answer for each question.</p>
+    <div class="question-grid" id="choice-questions"></div>
+  </section>
+  <section class="part" id="solving" aria-labelledby="solving-title">
+    <div class="section-header"><h2 id="solving-title">Part B · Solving</h2><span class="count">30 items</span></div>
+    <p class="directions">Work out each problem on paper, then enter the number only in the unit requested. Use a decimal point if needed.</p>
+    <div class="question-grid" id="solving-questions"></div>
+  </section>
+  <noscript><p>Enable JavaScript to load the exam and check answers.</p></noscript>
+  <footer class="review-footer">
+    <button id="check-all-answers" class="primary" type="button" aria-haspopup="dialog" aria-controls="answer-summary">Check all answers</button>
+    <a href="Grade6.html">Back to Grade 6 exams</a><a href="#top">Back to top</a></footer>
+</main>
+<dialog id="answer-summary" class="summary-dialog" aria-labelledby="answer-summary-title">
+  <header>
+    <h2 id="answer-summary-title">Answer Summary</h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+  </header>
+  <p class="directions">Revealed means you checked the question with a blank answer.</p>
+  <dl class="summary-totals">
+    <div><dt>Correct</dt><dd data-total="correct">0</dd></div>
+    <div><dt>Wrong</dt><dd data-total="wrong">0</dd></div>
+    <div><dt>Revealed</dt><dd data-total="revealed">0</dd></div>
+    <div><dt>Unchecked</dt><dd data-total="unchecked">0</dd></div>
+  </dl>
+  <h3>Wrong answers</h3>
+  <p class="summary-empty">No wrong answers yet.</p>
+  <ul hidden></ul>
+</dialog>
+
+<template id="question-template">
+  <article class="question" data-review-item tabindex="-1">
+    <p class="context"></p>
+    <h3 class="prompt"></h3>
+    <form>
+      <div class="answer-fields"></div>
+      <button type="submit">Check answer</button>
+    </form>
+    <div class="feedback" role="status" hidden>
+      <p class="status"></p>
+      <p class="model-answer"></p>
+      <p class="explanation"></p>
+    </div>
+  </article>
+</template>
+
+<script id="question-bank" type="application/json">
+{"choice":[{"topic":"Proportion","prompt":"Which ratio is equivalent to 3:5?","options":["9:10","12:20","6:15","15:9"],"correct":1,"answer":"12:20","explanation":"Multiply both terms by 4 to get 12:20."},
+{"topic":"Proportion","prompt":"What value makes 4/7 = x/21 true?","options":["9","14","28","12"],"correct":3,"answer":"12","explanation":"The denominator is multiplied by 3, so multiply 4 by 3."},
+{"topic":"Proportion","prompt":"Three notebooks cost ₱54. How much do 5 notebooks cost at the same price per notebook?","options":["₱90","₱72","₱81","₱108"],"correct":0,"answer":"₱90","explanation":"Each notebook costs ₱54 ÷ 3 = ₱18. Five cost 5 × ₱18 = ₱90."},
+{"topic":"Proportion","prompt":"Which situation shows inverse proportion?","options":["Buying more pens at a fixed price costs more.","Working more hours at a fixed hourly rate earns more.","A fixed trip takes less time at a higher speed.","Driving for more hours at a fixed speed covers more distance."],"correct":2,"answer":"A fixed trip takes less time at a higher speed.","explanation":"For a fixed distance, multiplying speed by a factor divides travel time by that same factor."},
+{"topic":"Proportion","prompt":"A prize is shared in the ratio 2:3. What fraction of the whole prize is the larger share?","options":["2/5","3/5","2/3","3/2"],"correct":1,"answer":"3/5","explanation":"There are 2 + 3 = 5 equal parts, and the larger share gets 3 of them."},
+{"topic":"Percentage","prompt":"Which decimal represents 35%?","options":["0.35","3.5","0.035","35"],"correct":0,"answer":"0.35","explanation":"Percent means per hundred, so 35 ÷ 100 = 0.35."},
+{"topic":"Percentage","prompt":"What is 15% of 200?","options":["15","20","45","30"],"correct":3,"answer":"30","explanation":"Multiply the base by the decimal rate: 200 × 0.15 = 30."},
+{"topic":"Percentage","prompt":"18 is 30% of what number?","options":["54","45","60","6"],"correct":2,"answer":"60","explanation":"Divide the part by the decimal rate: 18 ÷ 0.30 = 60."},
+{"topic":"Percentage","prompt":"In “24 is 40% of 60,” which number is the base?","options":["60","24","40%","16"],"correct":0,"answer":"60","explanation":"The base is the whole amount from which the percentage is taken."},
+{"topic":"Percentage","prompt":"A class has 40 pupils. If 10 are absent, what percent are absent?","options":["10%","30%","25%","40%"],"correct":2,"answer":"25%","explanation":"Divide 10 by 40 to get 0.25, or 25%."},
+{"topic":"Exponents","prompt":"In 7⁴, which number is the exponent?","options":["7","4","11","28"],"correct":1,"answer":"4","explanation":"The raised 4 tells how many times 7 appears as a factor."},
+{"topic":"Exponents","prompt":"Which expression means 2⁵?","options":["2 × 5","5 × 5","2 + 2 + 2 + 2 + 2","2 × 2 × 2 × 2 × 2"],"correct":3,"answer":"2 × 2 × 2 × 2 × 2","explanation":"The base 2 appears five times as a factor."},
+{"topic":"Exponents","prompt":"What is the value of 6²?","options":["12","18","36","64"],"correct":2,"answer":"36","explanation":"Square 6 by multiplying 6 × 6."},
+{"topic":"Exponents","prompt":"Which exponential expression equals 64?","options":["4³","3⁴","6²","2⁵"],"correct":0,"answer":"4³","explanation":"4³ = 4 × 4 × 4 = 64."},
+{"topic":"Exponents","prompt":"Which pair has equal values?","options":["2³ and 3²","5² and 2⁵","2⁴ and 4³","3² and 9¹"],"correct":3,"answer":"3² and 9¹","explanation":"3² = 9 and 9¹ = 9."},
+{"topic":"GEMDAS","prompt":"Which operation should you do first in 5 + (8 − 3)²?","options":["Square 3","Subtract 8 − 3","Add 5 + 8","Add 5 + 3"],"correct":1,"answer":"Subtract 8 − 3","explanation":"Grouping comes before exponents and addition."},
+{"topic":"GEMDAS","prompt":"What is 18 ÷ 3 × 2?","options":["3","9","12","18"],"correct":2,"answer":"12","explanation":"Division and multiplication have equal priority. From left to right, 18 ÷ 3 = 6, then 6 × 2 = 12."},
+{"topic":"GEMDAS","prompt":"What is 21 − 8 + 3?","options":["10","26","14","16"],"correct":3,"answer":"16","explanation":"Subtraction and addition have equal priority. From left to right, 21 − 8 = 13, then 13 + 3 = 16."},
+{"topic":"GEMDAS","prompt":"What is 3 × 2³ + 1?","options":["22","25","19","28"],"correct":1,"answer":"25","explanation":"Evaluate 2³ = 8 first. Then 3 × 8 + 1 = 25."},
+{"topic":"GEMDAS","prompt":"Which expression has a value of 20?","options":["4 + 2⁴","(4 + 2)²","4 × 2²","4² + 2"],"correct":0,"answer":"4 + 2⁴","explanation":"2⁴ = 16, so 4 + 16 = 20."},
+{"topic":"Capacity","prompt":"Which unit best measures the capacity of a teaspoon?","options":["Liters","Milliliters","Kilograms","Meters"],"correct":1,"answer":"Milliliters","explanation":"A teaspoon holds a small amount of liquid, so milliliters are appropriate."},
+{"topic":"Capacity","prompt":"How many milliliters are in 3 L?","options":["300 mL","30 mL","0.003 mL","3,000 mL"],"correct":3,"answer":"3,000 mL","explanation":"Each liter equals 1,000 mL, so 3 × 1,000 = 3,000."},
+{"topic":"Capacity","prompt":"Which amount is equal to 750 mL?","options":["0.75 L","7.5 L","0.075 L","75 L"],"correct":0,"answer":"0.75 L","explanation":"Divide milliliters by 1,000 to convert to liters."},
+{"topic":"Capacity","prompt":"Which container holds the most?","options":["950 mL","1,250 mL","1.5 L","1.05 L"],"correct":2,"answer":"1.5 L","explanation":"Convert to milliliters: 1,500 is greater than 950 and 1,250."},
+{"topic":"Capacity","prompt":"How many 250 mL cups can be filled from 2 L of water?","options":["4","8","5","10"],"correct":1,"answer":"8","explanation":"Convert 2 L to 2,000 mL, then divide by 250."},
+{"topic":"Cube volume","prompt":"Which formula gives the volume of a cube with edge length s?","options":["s × s × s","s × s","4 × s","6 × s × s"],"correct":0,"answer":"s × s × s","explanation":"Volume multiplies length, width, and height, all of which equal s for a cube."},
+{"topic":"Cube volume","prompt":"Which unit is appropriate for a cube's volume when its edge is measured in cm?","options":["cm²","cm","mL²","cm³"],"correct":3,"answer":"cm³","explanation":"Multiplying three lengths measured in centimeters gives cubic centimeters."},
+{"topic":"Cube volume","prompt":"How many 1 cm³ cubes fill a cube with 3 cm edges?","options":["9","18","27","36"],"correct":2,"answer":"27","explanation":"A 3 × 3 layer holds 9 unit cubes. Three layers hold 27."},
+{"topic":"Cube volume","prompt":"A cube has a volume of 125 cm³. How long is one edge?","options":["5 cm","4 cm","6 cm","25 cm"],"correct":0,"answer":"5 cm","explanation":"5 × 5 × 5 = 125, so the edge length is 5 cm."},
+{"topic":"Cube volume","prompt":"What happens to the volume of a cube if every edge doubles?","options":["It becomes 2 times as large.","It becomes 4 times as large.","It becomes 8 times as large.","It becomes 6 times as large."],"correct":2,"answer":"It becomes 8 times as large.","explanation":"Each of the three factors doubles, so the volume is multiplied by 2 × 2 × 2 = 8."},
+{"topic":"Rectangular prism volume","prompt":"Which expression finds the volume of a box 9 cm long, 4 cm wide, and 3 cm high?","options":["9 + 4 + 3","9 × 4 × 3","9 × 4","2 × (9 + 4 + 3)"],"correct":1,"answer":"9 × 4 × 3","explanation":"Volume is length × width × height."},
+{"topic":"Rectangular prism volume","prompt":"A rectangular prism has a base area of 24 cm² and a height of 5 cm. What is its volume?","options":["29 cm³","60 cm³","100 cm³","120 cm³"],"correct":3,"answer":"120 cm³","explanation":"Multiply the base area by the height: 24 × 5 = 120."},
+{"topic":"Rectangular prism volume","prompt":"How many layers of 12 unit cubes make a prism with a volume of 48 cubic units?","options":["3","5","4","6"],"correct":2,"answer":"4","explanation":"Divide 48 cubes by 12 cubes per layer."},
+{"topic":"Rectangular prism volume","prompt":"Which prism has the same volume as a 2 cm × 3 cm × 8 cm prism?","options":["4 cm × 4 cm × 3 cm","2 cm × 4 cm × 5 cm","3 cm × 3 cm × 5 cm","6 cm × 3 cm × 3 cm"],"correct":0,"answer":"4 cm × 4 cm × 3 cm","explanation":"Both volumes equal 48 cm³."},
+{"topic":"Rectangular prism volume","prompt":"Which measurement is needed with the base area to find a prism's volume?","options":["Perimeter of the base","Length of one base edge","Width of the base","Height perpendicular to the base"],"correct":3,"answer":"Height perpendicular to the base","explanation":"Volume equals base area × perpendicular height."},
+{"topic":"Perimeter and area","prompt":"Which formula gives the area of a triangle with base b and perpendicular height h?","options":["b × h","b × h ÷ 2","2 × (b + h)","b + h"],"correct":1,"answer":"b × h ÷ 2","explanation":"A triangle has half the area of a parallelogram with the same base and height."},
+{"topic":"Perimeter and area","prompt":"A parallelogram has a 9 cm base, a 6 cm slanted side, and a 4 cm perpendicular height. What is its area?","options":["54 cm²","30 cm²","36 cm²","18 cm²"],"correct":2,"answer":"36 cm²","explanation":"Use the perpendicular height. The area is 9 × 4 = 36 cm²."},
+{"topic":"Perimeter and area","prompt":"Which lengths must you average when finding the area of a trapezoid?","options":["The two nonparallel sides","All four sides","One parallel side and the height","The two parallel sides"],"correct":3,"answer":"The two parallel sides","explanation":"The area is the average of the parallel base lengths multiplied by the perpendicular height."},
+{"topic":"Perimeter and area","prompt":"How do you find the perimeter of a composite figure made by joining two shapes along an edge?","options":["Add both whole perimeters without adjusting.","Add only the lengths around the outside.","Add all the areas.","Count the shared edge once in the perimeter."],"correct":1,"answer":"Add only the lengths around the outside.","explanation":"The shared edge lies inside the combined figure, so only the outer boundary counts."},
+{"topic":"Perimeter and area","prompt":"Which unit should you use for the area of a school garden whose sides are measured in meters?","options":["m²","m","m³","km"],"correct":0,"answer":"m²","explanation":"Area measures the number of unit squares that cover a region, so use square meters."}],"solving":[{"topic":"Proportion","prompt":"Five kilograms of rice cost ₱240. How much will 8 kg cost at the same rate? Give your answer in pesos.","correct":384,"answer":"₱384","explanation":"Divide ₱240 by 5 to get ₱48 per kilogram. Multiply ₱48 by 8."},
+{"topic":"Proportion","prompt":"Six identical taps fill a tank in 12 minutes. How many minutes would 8 identical taps take if all taps run together at the same rate?","correct":9,"answer":"9 minutes","explanation":"The total is 6 × 12 = 72 tap-minutes. With 8 taps, 72 ÷ 8 = 9 minutes."},
+{"topic":"Proportion","prompt":"Ana and Ben split 84 stickers in the ratio 3:4, with Ana getting the smaller share. How many stickers does Ben get?","correct":48,"answer":"48 stickers","explanation":"There are 7 equal parts. Each is worth 84 ÷ 7 = 12 stickers. Ben gets 4 × 12 = 48."},
+{"topic":"Proportion","prompt":"On a map, 2 cm represents 15 km. How many kilometers does 7 cm represent?","correct":52.5,"answer":"52.5 km","explanation":"Each centimeter represents 15 ÷ 2 = 7.5 km. Multiply 7.5 by 7."},
+{"topic":"Percentage","prompt":"A bag costs ₱850 and is discounted by 20%. What is the sale price in pesos?","correct":680,"answer":"₱680","explanation":"The discount is 850 × 0.20 = ₱170. Subtract ₱170 from ₱850."},
+{"topic":"Percentage","prompt":"Thirty-six pupils make up 45% of a club. How many pupils are in the club?","correct":80,"answer":"80 pupils","explanation":"Divide the part, 36, by the decimal rate, 0.45."},
+{"topic":"Percentage","prompt":"A pupil answered 42 of 50 questions correctly. What percentage did the pupil answer correctly? Enter the number before the percent sign.","correct":84,"answer":"84%","explanation":"42 ÷ 50 = 0.84. Multiply by 100 to express the result as a percentage."},
+{"topic":"Percentage","prompt":"A class collected 120 bottles on Monday and 150 on Tuesday. What was the percent increase from Monday to Tuesday? Enter the number before the percent sign.","correct":25,"answer":"25%","explanation":"The increase was 30 bottles. Divide 30 by the original 120 and multiply by 100."},
+{"topic":"Exponents","prompt":"Evaluate 3⁵.","correct":243,"answer":"243","explanation":"Multiply 3 × 3 × 3 × 3 × 3 = 243."},
+{"topic":"Exponents","prompt":"A square bulletin board has 13 rows of 13 tiles each. Use an exponent to find the total number of tiles. Enter the total.","correct":169,"answer":"169 tiles","explanation":"Write the total as 13², then multiply 13 × 13."},
+{"topic":"Exponents","prompt":"What whole-number exponent makes 4 raised to that exponent equal 256?","correct":4,"answer":"4","explanation":"The powers go 4, 16, 64, and 256. Four factors of 4 multiply to 256."},
+{"topic":"GEMDAS","prompt":"Evaluate 48 ÷ (2² + 4) × 3.","correct":18,"answer":"18","explanation":"2² = 4, so the parentheses total 8. Then 48 ÷ 8 × 3 = 6 × 3 = 18."},
+{"topic":"GEMDAS","prompt":"Evaluate 36 − 3 × (2³ + 1).","correct":9,"answer":"9","explanation":"Inside the parentheses, 2³ + 1 = 9. Then 3 × 9 = 27 and 36 − 27 = 9."},
+{"topic":"GEMDAS","prompt":"Evaluate 5² + 30 ÷ 5 × 2 − 7.","correct":30,"answer":"30","explanation":"5² = 25, and 30 ÷ 5 × 2 = 12 from left to right. Then 25 + 12 − 7 = 30."},
+{"topic":"GEMDAS","prompt":"Evaluate [28 − (3² + 7)] ÷ 2 + 4³.","correct":70,"answer":"70","explanation":"3² + 7 = 16, so the brackets give 12. Then 12 ÷ 2 + 64 = 70."},
+{"topic":"Capacity","prompt":"A jug has 2.4 L of juice. If 650 mL is poured out, how many milliliters remain?","correct":1750,"answer":"1,750 mL","explanation":"Convert 2.4 L to 2,400 mL. Subtract 650 mL."},
+{"topic":"Capacity","prompt":"A family buys three 1.25 L bottles and two 500 mL bottles. How many liters do they buy in total?","correct":4.75,"answer":"4.75 L","explanation":"The large bottles hold 3 × 1.25 = 3.75 L. The small bottles hold 1 L together. Add to get 4.75 L."},
+{"topic":"Capacity","prompt":"How many full 180 mL cups can be poured from a 3 L pitcher? Count only completely filled cups.","correct":16,"answer":"16 cups","explanation":"3,000 ÷ 180 = 16 remainder 120. The remaining 120 mL cannot fill another cup."},
+{"topic":"Capacity","prompt":"A container can hold 5 L. It currently contains 3 L and 275 mL. How many milliliters are needed to fill it?","correct":1725,"answer":"1,725 mL","explanation":"The capacity is 5,000 mL and the current amount is 3,275 mL. Find the difference."},
+{"topic":"Cube volume","prompt":"A cube has edges 8 cm long. What is its volume in cubic centimeters?","correct":512,"answer":"512 cm³","explanation":"Multiply 8 × 8 × 8 = 512 cm³."},
+{"topic":"Cube volume","prompt":"A cube has a volume of 343 cm³. What is the edge length in centimeters?","correct":7,"answer":"7 cm","explanation":"7 × 7 × 7 = 343."},
+{"topic":"Cube volume","prompt":"A cube-shaped carton has inside edges of 12 cm. It is packed with small cubes with 3 cm edges. How many small cubes fill it exactly?","correct":64,"answer":"64 cubes","explanation":"There are 12 ÷ 3 = 4 small cubes along each edge. Multiply 4 × 4 × 4."},
+{"topic":"Rectangular prism volume","prompt":"An aquarium is 40 cm long, 25 cm wide, and 30 cm high on the inside. What is its volume in cubic centimeters?","correct":30000,"answer":"30,000 cm³","explanation":"Multiply 40 × 25 × 30 = 30,000 cm³."},
+{"topic":"Rectangular prism volume","prompt":"A box has a volume of 540 cm³. Its length is 12 cm and its width is 5 cm. What is its height in centimeters?","correct":9,"answer":"9 cm","explanation":"The base area is 12 × 5 = 60 cm². Divide 540 by 60."},
+{"topic":"Rectangular prism volume","prompt":"A crate measures 24 cm × 18 cm × 12 cm. How many 6 cm cubes can fit inside if they are packed in aligned rows with no gaps?","correct":24,"answer":"24 cubes","explanation":"The numbers along the three edges are 24 ÷ 6 = 4, 18 ÷ 6 = 3, and 12 ÷ 6 = 2. Multiply 4 × 3 × 2."},
+{"topic":"Rectangular prism volume","prompt":"A rectangular tank is 20 cm long and 15 cm wide. Water fills it to a depth of 12 cm. What volume of water is in the tank in cubic centimeters?","correct":3600,"answer":"3,600 cm³","explanation":"Use the actual water depth: 20 × 15 × 12 = 3,600 cm³."},
+{"topic":"Perimeter and area","prompt":"A trapezoid has parallel bases of 18 m and 12 m and a perpendicular height of 7 m. What is its area in square meters?","correct":105,"answer":"105 m²","explanation":"Average the bases: (18 + 12) ÷ 2 = 15. Multiply by 7."},
+{"topic":"Perimeter and area","prompt":"A triangle has side lengths of 9 m, 12 m, and 15 m. What is its perimeter in meters?","correct":36,"answer":"36 m","explanation":"Add all three sides: 9 + 12 + 15 = 36 m."},
+{"topic":"Perimeter and area","prompt":"An L-shaped floor is made by removing a 3 m × 2 m rectangle from one corner of a 10 m × 8 m rectangle. What is the remaining area in square meters?","correct":74,"answer":"74 m²","explanation":"The full rectangle has area 80 m² and the cutout has area 6 m². Subtract 6 from 80."},
+{"topic":"Perimeter and area","prompt":"A 6 m × 4 m rectangle and a 4 m × 3 m rectangle are joined along their full 4 m sides. What is the outer perimeter in meters?","correct":26,"answer":"26 m","explanation":"The separate perimeters are 20 m and 14 m. The shared 4 m edge was counted twice, so subtract 8 m."}]}
+</script>
+<script>
+  (() => {
+    const bank = JSON.parse(document.getElementById("question-bank").textContent);
+    const template = document.getElementById("question-template");
+    const total = bank.choice.length + bank.solving.length;
+    const progress = document.getElementById("progress");
+    const progressLabel = document.getElementById("progress-label");
+    const score = document.getElementById("score");
+
+    function updateProgress() {
+      const checked = document.querySelectorAll("[data-review-state]").length;
+      const correct = document.querySelectorAll('[data-review-state="correct"]').length;
+      progress.value = checked;
+      progressLabel.textContent = checked + " of " + total + " checked";
+      score.textContent = correct + " of " + total + " correct";
+    }
+
+    function numericAnswer(value) {
+      if (!/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d*)?|\.\d+)$/.test(value)) {
+        return NaN;
+      }
+      return Number(value.replaceAll(",", ""));
+    }
+
+    function renderQuestion(question, number) {
+      const card = template.content.firstElementChild.cloneNode(true);
+      card.id = "question-" + number;
+      card.querySelector(".context").textContent = question.topic;
+      const prompt = card.querySelector(".prompt");
+      prompt.id = "prompt-" + number;
+      prompt.textContent = number + ". " + question.prompt;
+
+      const form = card.querySelector("form");
+      const fields = card.querySelector(".answer-fields");
+      fields.classList.add(question.options ? "options" : "single");
+      fields.setAttribute("role", question.options ? "radiogroup" : "group");
+      fields.setAttribute("aria-labelledby", prompt.id);
+
+      if (question.options) {
+        question.options.forEach((option, index) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "answer";
+          input.value = index;
+          label.append(input, option);
+          fields.append(label);
+        });
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = "answer";
+        input.inputMode = "decimal";
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", "Final answer for question " + number);
+        fields.append(input);
+      }
+
+      const feedback = card.querySelector(".feedback");
+      const status = feedback.querySelector(".status");
+      feedback.querySelector(".model-answer").textContent = "Answer: " + question.answer;
+      feedback.querySelector(".explanation").textContent = question.explanation;
+
+      function checkAnswer() {
+        const value = (new FormData(form).get("answer") || "").trim();
+        const correct = numericAnswer(value) === question.correct;
+        card.dataset.reviewState = !value ? "revealed" : correct ? "correct" : "wrong";
+        status.textContent = !value ? "Answer revealed" : correct ? "Correct" : "Incorrect";
+        feedback.hidden = false;
+        updateProgress();
+      }
+
+      card.addEventListener("review:check-answer", checkAnswer);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        checkAnswer();
+      });
+
+      form.addEventListener("input", () => {
+        if (!card.dataset.reviewState) return;
+        delete card.dataset.reviewState;
+        feedback.hidden = true;
+        updateProgress();
+      });
+      return card;
+    }
+
+    const choiceGrid = document.getElementById("choice-questions");
+    choiceGrid.append(...bank.choice.map((question, index) => renderQuestion(question, index + 1)));
+    const solvingGrid = document.getElementById("solving-questions");
+    solvingGrid.append(...bank.solving.map((question, index) => renderQuestion(question, bank.choice.length + index + 1)));
+  })();
+</script>
+<script src="review.js" defer></script>
+</body>
+</html>

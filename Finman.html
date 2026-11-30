@@ -30,7 +30,9 @@
 </header>
 <div id="exam"></div>
 <noscript><p>Enable JavaScript to display the questions and check answers.</p></noscript>
-<footer class="review-footer"><small>Source · FINMAN-EXAM-FINALS</small><a href="#top">Back to top ↑</a></footer>
+<footer class="review-footer">
+    <button id="check-all-answers" class="primary" type="button" aria-haspopup="dialog" aria-controls="answer-summary">Check all answers</button>
+    <small>Source · FINMAN-EXAM-FINALS</small><a href="#top">Back to top ↑</a></footer>
 </main>
 <dialog id="answer-summary" class="summary-dialog" aria-labelledby="answer-summary-title">
   <header>
@@ -921,12 +923,12 @@ function renderQuestion(item, id, scored = true) {
   const button = element("button", "Check answer", { type: "button", class: "primary", "aria-controls": id + "-feedback" });
   feedback.id = id + "-feedback";
   const answerFields = [...card.querySelectorAll("input")];
+  const possible = item.type === "list" ? item.answer.length : 1;
+  card.dataset.reviewPossible = scored ? possible : 0;
 
   function check() {
     const values = answerFields.filter(input => input.type !== "radio" || input.checked).map(input => input.value.trim());
     const hasAnswer = values.some(Boolean);
-
-    const possible = item.type === "list" ? item.answer.length : 1;
     let earned;
     let model;
     if (item.type === "list") {
@@ -959,6 +961,7 @@ function renderQuestion(item, id, scored = true) {
     solution.textContent = model + compare;
     feedback.replaceChildren(status, solution);
     if (scored) {
+      card.dataset.reviewEarned = earned;
       points.set(id, earned);
       updateScore();
     }
@@ -967,9 +970,11 @@ function renderQuestion(item, id, scored = true) {
   function clearResult() {
     feedback.replaceChildren();
     delete card.dataset.reviewState;
+    delete card.dataset.reviewEarned;
     if (scored && points.delete(id)) updateScore();
   }
 
+  card.addEventListener("review:check-answer", check);
   button.addEventListener("click", check);
   card.querySelectorAll("input, textarea").forEach(input => {
     input.addEventListener(input.type === "radio" ? "change" : "input", clearResult);
